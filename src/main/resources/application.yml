@@ -1,0 +1,32 @@
+
+spring:
+  application:
+    name: weather-api
+
+  ai:
+    openai:
+      api-key: ${OPENAPI_API_KEY}
+
+      chat:
+        api: responses
+
+      responses:
+        model: gpt-6-luna
+        reasoning-effort: medium
+
+    mcp:
+      client:
+        name: weather-api-mcp-client
+        version: 1.0.0
+        type: SYNC
+        request-timeout: 30s
+        toolcallback:
+          enabled: true
+        streamable-http:
+          connections:
+            weather-server:
+              url: http://localhost:8080
+              endpoint: /weather-tools
+
+server:
+  port: 8081
