@@ -25,7 +25,7 @@ spring:
         streamable-http:
           connections:
             weather-server:
-              url: http://localhost:8080
+              url: http://weather-mcp-server:8080
               endpoint: /weather-tools
 
 server:
