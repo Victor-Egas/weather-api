@@ -27,3 +27,7 @@ jobs:
 
       - name: Build and test with Maven
         run: mvn -B clean verify
+
+      - name: Build Docker image
+        run: docker build -t weather-api:${{ github.sha }} .
+
